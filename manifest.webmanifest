@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "有点空-互",
-  "short_name": "有点空-互",
+  "name": "有点空-交互",
+  "short_name": "有点空-交互",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
