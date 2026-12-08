@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "第四声AI",
-  "short_name": "第四声AI",
+  "name": "有点空-交互",
+  "short_name": "有点空-交互",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
