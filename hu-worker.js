@@ -1,0 +1,5 @@
+'use strict';
+const SCOPE=new URL(self.registration.scope), ENTRY=new URL('index.html',SCOPE).href, CACHE='hu-private-entry-v1';
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);const r=await fetch(ENTRY,{cache:'no-store'});if(!r.ok||!(await r.clone().text()).includes('id="ft-envelope"'))throw Error('Invalid entry');await c.put(ENTRY,r);await self.skipWaiting();})());});
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{const u=new URL(event.request.url);if(event.request.mode!=='navigate'||u.origin!==SCOPE.origin||![SCOPE.pathname,new URL(ENTRY).pathname].includes(u.pathname))return;event.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(event.request,{cache:'no-store'});if(!r.ok||!(await r.clone().text()).includes('id="ft-envelope"'))throw Error('Invalid entry');await c.put(ENTRY,r.clone());return r;}catch(e){return await c.match(ENTRY)||new Response('网络连接失败，请重试。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());});
