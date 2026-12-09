@@ -7,11 +7,13 @@
   "huUpdater": 19,
   "keyFingerprint": "9c5baca918e8b93c31410b3b",
   "sourceTag": "dbecf53e65b0d1def26fc87691a0b8a22634bc95f2d52bfdcd2607f2d2a71e9d",
-  "nativeVersionCode": 20,
-  "nativeFile": "client/Hu-Client-V20.apk",
-  "nativeSha256": "08742231ae0fcde3b5c1e61d6bb0c56ac27981237da7232cac11b74611e77178",
+  "nativeVersionCode": 22,
+  "nativeFile": "client/Hu-Client-V22.apk",
+  "nativeSha256": "6a52d50716b33c030bff8172deeeb22dcd9b83a4d8eb460ef97916f7939b0859",
   "nativeCertSha256": "b76e139ca327798f87604335fe3a634c8fd42a36aa95457bb6ad4b1d720e3a09",
-  "bootstrapFile": "client/Hu-Client-V19.apk",
-  "bootstrapSha256": "4c004ab956f6e6cc3f491aacebca3eb1b088746694f582aab0a5fd45d9d476be",
-  "bootstrapVersionCode": 19
+  "bootstrapFile": "client/Hu-Client-V21.apk",
+  "bootstrapSha256": "a335d6842dcac6f2cf931bd9f860584893bfd226f4eaa994e72da954ac27e014",
+  "bootstrapVersionCode": 21,
+  "rangeUpdater": 21,
+  "nativeVersionName": "1.0.4.22"
 }
