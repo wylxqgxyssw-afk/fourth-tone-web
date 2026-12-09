@@ -1,14 +1,14 @@
 {
-  "serial": 1796809597347,
-  "id": "ft-f178d3c4dc4b3aa19df6ebd8",
-  "appVersion": "1.0.4.16",
+  "serial": 1796811639127,
+  "id": "ft-37152efbc267de1f32228a8e",
+  "appVersion": "1.0.4.17",
   "name": "有点空",
   "brandTag": "8b949ea8f9240c85f3ae7801e082efcad65db078beae6b4101a19893af8b2d69",
-  "huUpdater": 16,
+  "huUpdater": 17,
   "keyFingerprint": "9c5baca918e8b93c31410b3b",
-  "sourceTag": "340ace761bdae7242f202ddf6100176dd64546fb15c449f82659878f8c8b7ad1",
-  "nativeVersionCode": 16,
-  "nativeFile": "client/Hu-Client-V16.apk",
-  "nativeSha256": "4291c5bda4d8b03ee8a15f1f653d3260eb76790dde36ce36680497c7b268b7b5",
+  "sourceTag": "45b1018e5b6bca0493806781c8574df096c21c074ad1752839f146b566796027",
+  "nativeVersionCode": 17,
+  "nativeFile": "client/Hu-Client-V17.apk",
+  "nativeSha256": "550178956b7e9d90cad76b3884487db3a187f6a9d0ae84e630112afecdbab209",
   "nativeCertSha256": "b76e139ca327798f87604335fe3a634c8fd42a36aa95457bb6ad4b1d720e3a09"
 }
