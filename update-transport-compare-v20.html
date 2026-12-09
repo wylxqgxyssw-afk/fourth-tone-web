@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>有点空 · 手机更新传输对照</title><style>
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;max-width:680px;margin:0 auto;padding:20px;color:#222;background:#f6f6f7}h1{font-size:22px}button{font:inherit;padding:12px 16px;margin:5px 6px 5px 0;border:1px solid #bbb;border-radius:8px;background:#fff}button:first-of-type{background:#222;color:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #ddd;padding:14px;border-radius:10px;min-height:150px;font:12px ui-monospace,monospace}p{line-height:1.7}progress{width:100%}
+</style><h1>手机 APK 传输对照测试</h1><p>同一部手机、同一网络，比较记录软件（已成功更新）和角色扮演软件。仅下载到内存并校验，不安装、不登录、不改动软件或数据。请保持页面在前台。</p><button id="start">开始全部测试</button><button id="stop" disabled>停止</button><button id="copy">复制报告</button><progress id="progress" value="0" max="1"></progress><pre id="out">尚未开始</pre><script>
+"use strict";
+const origin="https://wylxqgxyssw-afk.github.io", raw="https://raw.githubusercontent.com/wylxqgxyssw-afk";
+const record={name:"记录 V12",size:48153,hash:"e823812a65db3b67ada54ae4f68350d7f6e8c7d3272bbf223010c0908779bd57"};
+const role={name:"角色 V20",size:1801420,hash:"08742231ae0fcde3b5c1e61d6bb0c56ac27981237da7232cac11b74611e77178"};
+const recordURL=origin+"/my-notes/client/DIYRecord.apk", roleURL=origin+"/fourth-tone-web/client/Hu-Client-V20.apk";
+const logEl=document.getElementById("out"), progress=document.getElementById("progress");let stop=false,controller=null;
+const log=s=>{logEl.textContent+=s+"\n";};
+function hex(buf){return Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,"0")).join("");}
+async function probe(name,url,spec,range){
+ if(stop)return;const t=performance.now();let total=0,http="未收到响应",last=0,timer;controller=new AbortController();const c=controller;timer=setTimeout(()=>c.abort("timeout"),65000);
+ try{
+  const res=await fetch(url,{cache:"no-store",signal:c.signal,headers:range?{Range:"bytes="+range[0]+"-"+range[1]}:{}});http=res.status;const len=res.headers.get("content-length"),cr=res.headers.get("content-range");
+  log(name+" HTTP "+http+"；长度="+(len||"未公开")+"；类型="+(res.headers.get("content-type")||"未公开")+"；Range="+(cr||"无")+"；首响应 "+Math.round(performance.now()-t)+"ms");
+  if(!res.ok)throw Error("HTTP "+http);
+  if(range&&http!==206){if(res.body)await res.body.cancel();log("  不支持或未响应分段请求（不能证明物理小文件分片无效）");return;}
+  if(range&&cr&&cr!=="bytes "+range[0]+"-"+range[1]+"/"+spec.size)throw Error("Content-Range 不匹配");
+  const expected=range?range[1]-range[0]+1:spec.size, chunks=[];progress.max=expected;progress.value=0;
+  if(res.body&&res.body.getReader){const reader=res.body.getReader();try{while(true){const x=await reader.read();if(x.done)break;total+=x.value.byteLength;if(total>2000000)throw Error("超出测试大小");chunks.push(x.value);progress.value=Math.min(total,expected);if(performance.now()-last>1000){last=performance.now();log("  接收 "+total+" / "+expected+" 字节");}}}finally{reader.releaseLock();}}else{const b=new Uint8Array(await res.arrayBuffer());total=b.length;chunks.push(b);}
+  if(total!==expected)throw Error("字节数不一致：期望 "+expected);
+  const bytes=new Uint8Array(total);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}
+  if(!range){if(!crypto.subtle)throw Error("当前浏览器不支持 SHA-256");const hash=hex(await crypto.subtle.digest("SHA-256",bytes));log("  SHA-256 "+(hash===spec.hash?"通过":"不一致")+" "+hash);if(hash!==spec.hash)throw Error("哈希不一致");}
+  log("  成功 "+total+" 字节；"+Math.round(performance.now()-t)+"ms"+(range?"（仅验证范围长度）":""));
+ }catch(e){log("  失败：HTTP "+http+"；已接收 "+total+" 字节；"+Math.round(performance.now()-t)+"ms；"+(c.signal.aborted?(stop?"用户停止":"65秒诊断超时"):String(e.message||e)));}
+ finally{clearTimeout(timer);controller=null;}
+}
+document.getElementById("start").onclick=async()=>{stop=false;logEl.textContent="测试开始 "+new Date().toISOString()+"\n";document.getElementById("start").disabled=true;document.getElementById("stop").disabled=false;
+ try{await probe("1 记录 APK 完整 / Pages",recordURL,record);await probe("2 角色 APK 前64KiB / Pages",roleURL,role,[0,65535]);await probe("3 角色 APK 末64KiB / Pages",roleURL,role,[role.size-65536,role.size-1]);await probe("4 角色 APK 完整 / Pages",roleURL,role);await probe("5 角色 APK 完整 / Raw",raw+"/fourth-tone-web/main/client/Hu-Client-V20.apk",role);await probe("6 记录 APK 完整 / Raw",raw+"/my-notes/main/client/DIYRecord.apk",record);log(stop?"测试已停止":"测试完成。请复制整份报告。");}finally{document.getElementById("start").disabled=false;document.getElementById("stop").disabled=true;}};
+document.getElementById("stop").onclick=()=>{stop=true;if(controller)controller.abort("user");};document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(logEl.textContent);alert("报告已复制");}catch(e){const r=document.createRange();r.selectNodeContents(logEl);const s=window.getSelection();s.removeAllRanges();s.addRange(r);alert("已选中报告，请手动复制");}};
+</script></html>
