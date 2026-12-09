@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "有点空・交互",
-  "short_name": "有点空・交互",
+  "name": "有点空",
+  "short_name": "有点空",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,13 +9,13 @@
   "theme_color": "#121212",
   "icons": [
     {
-      "src": "./icon-909bbc2d8910.png",
+      "src": "./icon-a9d74135f236.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-99bbc55f76a1.png",
+      "src": "./icon-684901b01afc.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

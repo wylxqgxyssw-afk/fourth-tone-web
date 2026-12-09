@@ -1,1 +1,14 @@
-{"serial":1796803293276,"id":"ft-4598dbb153f641eb48d471c1","appVersion":"1.0.4.11","name":"有点空・交互","brandTag":"e272b794ee112c7acbf1e3efa162224e67a9395b5e119334235d8eb2139178e2","huUpdater":12,"keyFingerprint":"9c5baca918e8b93c31410b3b","sourceTag":"7a29f2f1225d043da2bdde115a47f1146167039a96f2dcf676752a0aaa4e8518","nativeVersionCode":11,"nativeFile":"client/Hu-Client-V11.apk","nativeSha256":"6e492d397554d5b075c57379217dbc7f5b08dbf04042abab0035b870b70a4204","nativeCertSha256":"b76e139ca327798f87604335fe3a634c8fd42a36aa95457bb6ad4b1d720e3a09"}
+{
+  "serial": 1796809597347,
+  "id": "ft-f178d3c4dc4b3aa19df6ebd8",
+  "appVersion": "1.0.4.16",
+  "name": "有点空",
+  "brandTag": "8b949ea8f9240c85f3ae7801e082efcad65db078beae6b4101a19893af8b2d69",
+  "huUpdater": 16,
+  "keyFingerprint": "9c5baca918e8b93c31410b3b",
+  "sourceTag": "340ace761bdae7242f202ddf6100176dd64546fb15c449f82659878f8c8b7ad1",
+  "nativeVersionCode": 16,
+  "nativeFile": "client/Hu-Client-V16.apk",
+  "nativeSha256": "4291c5bda4d8b03ee8a15f1f653d3260eb76790dde36ce36680497c7b268b7b5",
+  "nativeCertSha256": "b76e139ca327798f87604335fe3a634c8fd42a36aa95457bb6ad4b1d720e3a09"
+}
