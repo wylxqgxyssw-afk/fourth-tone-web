@@ -1,19 +1,19 @@
 {
-  "serial": 1796816484937,
-  "id": "ft-5a54afc08ddc1b7637310f90",
-  "appVersion": "1.0.4.20",
+  "serial": 1796864948028,
+  "id": "ft-644b9677c49f519fd0c8e727",
+  "appVersion": "1.0.4.24",
   "name": "有点空",
   "brandTag": "8b949ea8f9240c85f3ae7801e082efcad65db078beae6b4101a19893af8b2d69",
   "huUpdater": 19,
   "keyFingerprint": "9c5baca918e8b93c31410b3b",
-  "sourceTag": "dbecf53e65b0d1def26fc87691a0b8a22634bc95f2d52bfdcd2607f2d2a71e9d",
-  "nativeVersionCode": 23,
-  "nativeFile": "client/Hu-Client-V23.apk",
-  "nativeSha256": "a5c3037377d1e20fc1d7a3f879afa93d0e1eefe78ae3da74a1edc4ca458f0785",
+  "sourceTag": "a85a4599acac7638f84de92f90aa105b6bcb62270704b9cda8ae46f80614c172",
+  "nativeVersionCode": 24,
+  "nativeFile": "client/Hu-Client-V24.apk",
+  "nativeSha256": "65bcce9b76c16ad30e31b0f2ece8662dd95c5a3167343d2a6d4eebfbacad3834",
   "nativeCertSha256": "b76e139ca327798f87604335fe3a634c8fd42a36aa95457bb6ad4b1d720e3a09",
   "bootstrapFile": "client/Hu-Client-V21.apk",
   "bootstrapSha256": "a335d6842dcac6f2cf931bd9f860584893bfd226f4eaa994e72da954ac27e014",
   "bootstrapVersionCode": 21,
   "rangeUpdater": 21,
-  "nativeVersionName": "1.0.4.23"
+  "nativeVersionName": "1.0.4.24"
 }
