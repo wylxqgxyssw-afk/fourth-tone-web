@@ -1,0 +1,3 @@
+
+# Keep published web envelope byte-for-byte identical to its SHA-256.
+/index.html -text
