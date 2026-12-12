@@ -4,3 +4,6 @@
 
 # Release envelope: preserve exact bytes for Android SHA-256.
 /index.html -text -filter -ident -working-tree-encoding
+/index.html -text -filter -ident -working-tree-encoding
+/formal/index.html -text -filter -ident -working-tree-encoding
+*.apk -text -filter -ident -working-tree-encoding
