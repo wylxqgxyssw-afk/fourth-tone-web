@@ -10,3 +10,6 @@
 /index.html -text -filter -ident -working-tree-encoding
 /formal/index.html -text -filter -ident -working-tree-encoding
 *.apk -text -filter -ident -working-tree-encoding
+/index.html -text -filter -ident -working-tree-encoding
+/formal/index.html -text -filter -ident -working-tree-encoding
+*.apk -text -filter -ident -working-tree-encoding
