@@ -1,12 +1,12 @@
 {
-  "serial": 1797165372913,
-  "id": "ft-c2d57d78b2def58bdc7bf56a",
-  "appVersion": "1.0.4.45",
+  "serial": 1797166724378,
+  "id": "ft-f2f3d2ac2702ccd9fac22eac",
+  "appVersion": "1.0.4.46",
   "name": "有点空",
   "brandTag": "8b949ea8f9240c85f3ae7801e082efcad65db078beae6b4101a19893af8b2d69",
   "huUpdater": 19,
   "keyFingerprint": "c159ca8bb4c1923f59aafef9",
-  "sourceTag": "a9f15d52c5e87062bedb47500f149d2397e7c50fc495c3685b61fa625dc8cf5b",
+  "sourceTag": "a5cacf86315bb08d55c88327b9707d9d27bde44f30daaa3d957b70242a1168cf",
   "nativeVersionCode": 45,
   "nativeFile": "owner-dev/client/Hu-Client-V45.apk.enc",
   "nativeSha256": "7ef29977c6229a59396d5deb373438f4abda05df0db69c2d5ea894a32f23a6ad",
@@ -16,8 +16,8 @@
   "bootstrapVersionCode": 21,
   "rangeUpdater": 21,
   "nativeVersionName": "1.0.4.45",
-  "webRangeId": "ft-c2d57d78b2def58bdc7bf56a",
-  "webSha256": "4fa7ea3608046cda04132aeed67db8c007f1a52db597c267310cb5ea4fe10aa9",
+  "webRangeId": "ft-f2f3d2ac2702ccd9fac22eac",
+  "webSha256": "faa9918340209082ae51c7526d3e3af7843a0ed048002fc57b704032268f60f2",
   "channel": "owner-dev-v1",
   "nativeCipherSha256": "e99749fc9bf2d9e504ce3c73ad7593d9a3c777ba00dffaacb628d30dadb434b2"
 }
