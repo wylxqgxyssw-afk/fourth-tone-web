@@ -1,0 +1,4 @@
+
+*.enc -text
+release.json -text
+index.html -text
